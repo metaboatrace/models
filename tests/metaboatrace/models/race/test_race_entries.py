@@ -1,4 +1,5 @@
 from datetime import date
+from typing import Any
 
 import pytest
 from pydantic import ValidationError
@@ -64,12 +65,16 @@ def test_boat_setting_valid():  # type: ignore
     valid_data = {
         **base_data,
         "pit_number": 3,
+        "boat_number": 123,
+        "motor_number": 10,
         "tilt": 2.5,
         "is_new_propeller": True,
         "motor_parts_exchanges": [],
     }
     setting = BoatSetting(**valid_data)  # type: ignore
     assert setting.pit_number == valid_data["pit_number"]
+    assert setting.boat_number == valid_data["boat_number"]
+    assert setting.motor_number == valid_data["motor_number"]
     assert setting.tilt == valid_data["tilt"]
     assert setting.is_new_propeller == valid_data["is_new_propeller"]
     assert setting.motor_parts_exchanges == valid_data["motor_parts_exchanges"]
@@ -96,6 +101,35 @@ def test_boat_setting_invalid(pit_number, tilt, is_new_propeller, motor_parts_ex
     else:
         with pytest.raises(ValidationError):
             BoatSetting(**data)
+
+
+def test_boat_setting_numbers_are_optional() -> None:
+    setting = BoatSetting(**base_data, pit_number=3, motor_parts_exchanges=[])  # type: ignore
+    assert setting.boat_number is None
+    assert setting.motor_number is None
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("boat_number", 0),
+        ("boat_number", 1000),
+        ("boat_number", "123"),
+        ("motor_number", 0),
+        ("motor_number", 100),
+        ("motor_number", "10"),
+    ],
+)
+def test_boat_setting_invalid_numbers(field: str, value: object) -> None:
+    data: dict[str, Any] = {
+        **base_data,
+        "pit_number": 3,
+        "motor_parts_exchanges": [],
+        field: value,
+    }
+    with pytest.raises(ValidationError) as exc_info:
+        BoatSetting(**data)
+    assert [error["loc"] for error in exc_info.value.errors()] == [(field,)]
 
 
 @pytest.mark.parametrize(

@@ -116,8 +116,8 @@ class CircumferenceExhibitionRecord(_RaceEntryIdentifier):
 
 
 class BoatSetting(_RaceEntryIdentifier):
-    boat_number: int | None = None
-    motor_number: int | None = None
+    boat_number: BoatNumber | None = None
+    motor_number: MotorNumber | None = None
     tilt: float | None = Field(None, ge=-0.5, le=3.0)
     is_new_propeller: bool | None = None
     motor_parts_exchanges: list[tuple[MotorParts, StrictInt]]

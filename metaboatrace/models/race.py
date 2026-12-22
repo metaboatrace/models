@@ -93,7 +93,7 @@ class WeatherCondition(_RaceIdentifier):
     in_performance: bool
     weather: Weather
     wavelength: float | None
-    wind_angle: float | None = Field(None, ge=0, le=360)
+    wind_angle: Annotated[float, Field(ge=0, le=360)] | None = None
     wind_velocity: float
     air_temperature: float
     water_temperature: float
@@ -118,13 +118,13 @@ class CircumferenceExhibitionRecord(_RaceEntryIdentifier):
 class BoatSetting(_RaceEntryIdentifier):
     boat_number: BoatNumber | None = None
     motor_number: MotorNumber | None = None
-    tilt: float | None = Field(None, ge=-0.5, le=3.0)
+    tilt: Annotated[float, Field(ge=-0.5, le=3.0)] | None = None
     is_new_propeller: bool | None = None
     motor_parts_exchanges: list[tuple[MotorParts, StrictInt]]
 
 
 class Odds(_RaceIdentifier, _BettingMixin):
-    ratio: float | None = Field(None, ge=0, le=9999.0)
+    ratio: Annotated[float, Field(ge=0, le=9999.0)] | None = None
 
 
 class Payoff(_RaceIdentifier, _BettingMixin):
@@ -133,7 +133,7 @@ class Payoff(_RaceIdentifier, _BettingMixin):
 
 class RaceRecord(_RaceEntryIdentifier):
     start_course: CourseNumber | None = None
-    arrival: StrictInt | None = Field(None, ge=1, le=6)
+    arrival: Annotated[StrictInt, Field(ge=1, le=6)] | None = None
     total_time: float | None = None
     start_time: float | None = None
     winning_trick: WinningTrick | None = None

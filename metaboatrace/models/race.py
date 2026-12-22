@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, StrictInt, field_validator
 
-from .boat import MotorParts
+from .boat import BoatNumber, MotorNumber, MotorParts
 from .stadium import StadiumTelCode
 
 
@@ -100,8 +100,8 @@ class WeatherCondition(_RaceIdentifier):
 class RaceEntry(_RaceEntryIdentifier):
     racer_registration_number: StrictInt
     is_absent: bool
-    motor_number: StrictInt = Field(..., ge=1, le=99)
-    boat_number: StrictInt = Field(..., ge=1, le=999)
+    motor_number: MotorNumber
+    boat_number: BoatNumber
 
 
 class StartExhibitionRecord(_RaceEntryIdentifier):

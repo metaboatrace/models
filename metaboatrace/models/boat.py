@@ -1,9 +1,13 @@
 from datetime import date
 from enum import Enum
+from typing import Annotated
 
 from pydantic import BaseModel, Field, StrictInt
 
 from .stadium import StadiumTelCode
+
+BoatNumber = Annotated[StrictInt, Field(ge=1, le=999)]
+MotorNumber = Annotated[StrictInt, Field(ge=1, le=99)]
 
 
 class MotorParts(Enum):
@@ -20,7 +24,7 @@ class MotorParts(Enum):
 class BoatPerformance(BaseModel):
     stadium_tel_code: StadiumTelCode
     recorded_date: date
-    number: StrictInt = Field(..., ge=1, le=999)
+    number: BoatNumber
     quinella_rate: float | None = Field(None, ge=0, le=100)
     trio_rate: float | None = Field(None, ge=0, le=100)
 
@@ -28,6 +32,6 @@ class BoatPerformance(BaseModel):
 class MotorPerformance(BaseModel):
     stadium_tel_code: StadiumTelCode
     recorded_date: date
-    number: StrictInt = Field(..., ge=1, le=99)
+    number: MotorNumber
     quinella_rate: float | None = Field(None, ge=0, le=100)
     trio_rate: float | None = Field(None, ge=0, le=100)

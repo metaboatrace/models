@@ -61,7 +61,7 @@ class Event(BaseModel):
     # 例えば以下
     # https://boatrace.jp/owpc/pc/race/raceindex?jcd=09&hd=20230513
     # 開催の最長7日と順延の最長2日を考慮して最大値は9日にする
-    days: StrictInt = Field(..., ge=3, le=9)
+    days: StrictInt = Field(ge=3, le=9)
     grade: SeriesGrade
     kind: SeriesKind
     title: str

@@ -59,11 +59,11 @@ class Disqualification(Enum):
 class _RaceIdentifier(BaseModel):
     race_holding_date: date
     stadium_tel_code: StadiumTelCode
-    race_number: StrictInt = Field(..., ge=1, le=12)
+    race_number: StrictInt = Field(ge=1, le=12)
 
 
 class _RaceEntryIdentifier(_RaceIdentifier):
-    pit_number: StrictInt = Field(..., ge=1, le=6)
+    pit_number: StrictInt = Field(ge=1, le=6)
 
 
 class _BettingMixin(BaseModel):
@@ -128,7 +128,7 @@ class Odds(_RaceIdentifier, _BettingMixin):
 
 
 class Payoff(_RaceIdentifier, _BettingMixin):
-    amount: StrictInt = Field(..., ge=100)
+    amount: StrictInt = Field(ge=100)
 
 
 class RaceRecord(_RaceEntryIdentifier):

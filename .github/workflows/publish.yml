@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  # PyPI の Trusted Publishing（OIDC）でトークンなしに公開するために必要。
+  id-token: write
 
 jobs:
   publish:
@@ -44,7 +46,7 @@ jobs:
 
       - name: Publish the package
         if: steps.check.outputs.released == 'false'
-        run: uv publish --token ${{ secrets.PYPI_API_TOKEN }}
+        run: uv publish --trusted-publishing always
 
       # publish 成功後にのみタグと GitHub Release を作成し、PyPI と GitHub をズレなく揃える。
       - name: Create tag and GitHub Release

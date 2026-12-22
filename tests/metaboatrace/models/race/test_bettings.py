@@ -100,6 +100,3 @@ def test_payoff(  # type: ignore
     else:
         with pytest.raises(ValidationError):
             payoff = Payoff(**data)
-            payoff = Payoff(**data)
-            payoff = Payoff(**data)
-            payoff = Payoff(**data)

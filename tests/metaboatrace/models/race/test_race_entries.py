@@ -95,8 +95,6 @@ def test_boat_setting_invalid(pit_number, tilt, is_new_propeller, motor_parts_ex
     else:
         with pytest.raises(ValidationError):
             BoatSetting(**data)
-        with pytest.raises(ValidationError):
-            BoatSetting(**data)
 
 
 @pytest.mark.parametrize(
@@ -125,7 +123,6 @@ def test_start_exhibition_record(pit_number, start_course, start_time, expected)
     else:
         with pytest.raises(ValidationError):
             record = StartExhibitionRecord(**data)
-            record = StartExhibitionRecord(**data)
 
 
 @pytest.mark.parametrize(
@@ -148,8 +145,6 @@ def test_circumference_exhibition_record(pit_number, exhibition_time, expected):
         assert record.pit_number == data["pit_number"]
         assert record.exhibition_time == data["exhibition_time"]
     else:
-        with pytest.raises(ValidationError):
-            record = CircumferenceExhibitionRecord(**data)
         with pytest.raises(ValidationError):
             record = CircumferenceExhibitionRecord(**data)
 

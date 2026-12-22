@@ -36,6 +36,3 @@ def test_prefecture_factory_invalid():  # type: ignore
 def test_branch_factory_invalid():  # type: ignore
     with pytest.raises(ValueError):
         BranchFactory.create("InvalidBranch")
-        BranchFactory.create("InvalidBranch")
-        BranchFactory.create("InvalidBranch")
-        BranchFactory.create("InvalidBranch")

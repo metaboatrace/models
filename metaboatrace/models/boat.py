@@ -25,13 +25,13 @@ class BoatPerformance(BaseModel):
     stadium_tel_code: StadiumTelCode
     recorded_date: date
     number: BoatNumber
-    quinella_rate: float | None = Field(None, ge=0, le=100)
-    trio_rate: float | None = Field(None, ge=0, le=100)
+    quinella_rate: Annotated[float, Field(ge=0, le=100)] | None = None
+    trio_rate: Annotated[float, Field(ge=0, le=100)] | None = None
 
 
 class MotorPerformance(BaseModel):
     stadium_tel_code: StadiumTelCode
     recorded_date: date
     number: MotorNumber
-    quinella_rate: float | None = Field(None, ge=0, le=100)
-    trio_rate: float | None = Field(None, ge=0, le=100)
+    quinella_rate: Annotated[float, Field(ge=0, le=100)] | None = None
+    trio_rate: Annotated[float, Field(ge=0, le=100)] | None = None

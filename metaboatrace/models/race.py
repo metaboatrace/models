@@ -1,11 +1,13 @@
 from datetime import date, datetime
 from enum import Enum
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, StrictInt, field_validator
 
-from .boat import MotorParts
+from .boat import BoatNumber, MotorNumber, MotorParts
 from .stadium import StadiumTelCode
+
+CourseNumber = Annotated[StrictInt, Field(ge=1, le=6)]
 
 
 class Weather(Enum):
@@ -100,12 +102,12 @@ class WeatherCondition(_RaceIdentifier):
 class RaceEntry(_RaceEntryIdentifier):
     racer_registration_number: StrictInt
     is_absent: bool
-    motor_number: StrictInt = Field(..., ge=1, le=99)
-    boat_number: StrictInt = Field(..., ge=1, le=999)
+    motor_number: MotorNumber
+    boat_number: BoatNumber
 
 
 class StartExhibitionRecord(_RaceEntryIdentifier):
-    start_course: StrictInt = Field(..., ge=1, le=6)
+    start_course: CourseNumber
     start_time: float
 
 
@@ -130,7 +132,7 @@ class Payoff(_RaceIdentifier, _BettingMixin):
 
 
 class RaceRecord(_RaceEntryIdentifier):
-    start_course: StrictInt | None = Field(None, ge=1, le=6)
+    start_course: CourseNumber | None = None
     arrival: StrictInt | None = Field(None, ge=1, le=6)
     total_time: float | None = None
     start_time: float | None = None

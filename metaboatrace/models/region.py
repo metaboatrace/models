@@ -72,143 +72,79 @@ class Branch(Enum):
     NAGASAKI = 42
 
 
+# 県名（漢字）から都道府県への対応。支部名は都道府県名と同じなので、支部の対応もここから導出する。
+# 部分一致で先頭から順に照合するため、並び順を変えると結果が変わりうる（例: 「東京都」は「京都」も含む）。
+_PREFECTURE_NAMES: dict[str, Prefecture] = {
+    "北海道": Prefecture.HOKKAIDO,
+    "青森": Prefecture.AOMORI,
+    "岩手": Prefecture.IWATE,
+    "宮城": Prefecture.MIYAGI,
+    "秋田": Prefecture.AKITA,
+    "山形": Prefecture.YAMAGATA,
+    "福島": Prefecture.FUKUSHIMA,
+    "茨城": Prefecture.IBARAKI,
+    "栃木": Prefecture.TOCHIGI,
+    "群馬": Prefecture.GUNMA,
+    "埼玉": Prefecture.SAITAMA,
+    "千葉": Prefecture.CHIBA,
+    "東京": Prefecture.TOKYO,
+    "神奈川": Prefecture.KANAGAWA,
+    "新潟": Prefecture.NIIGATA,
+    "富山": Prefecture.TOYAMA,
+    "石川": Prefecture.ISHIKAWA,
+    "福井": Prefecture.FUKUI,
+    "山梨": Prefecture.YAMANASHI,
+    "長野": Prefecture.NAGANO,
+    "岐阜": Prefecture.GIFU,
+    "静岡": Prefecture.SHIZUOKA,
+    "愛知": Prefecture.AICHI,
+    "三重": Prefecture.MIE,
+    "滋賀": Prefecture.SHIGA,
+    "京都": Prefecture.KYOTO,
+    "大阪": Prefecture.OSAKA,
+    "兵庫": Prefecture.HYOGO,
+    "奈良": Prefecture.NARA,
+    "和歌山": Prefecture.WAKAYAMA,
+    "鳥取": Prefecture.TOTTORI,
+    "島根": Prefecture.SHIMANE,
+    "岡山": Prefecture.OKAYAMA,
+    "広島": Prefecture.HIROSHIMA,
+    "山口": Prefecture.YAMAGUCHI,
+    "徳島": Prefecture.TOKUSHIMA,
+    "香川": Prefecture.KAGAWA,
+    "愛媛": Prefecture.EHIME,
+    "高知": Prefecture.KOCHI,
+    "福岡": Prefecture.FUKUOKA,
+    "佐賀": Prefecture.SAGA,
+    "長崎": Prefecture.NAGASAKI,
+    "熊本": Prefecture.KUMAMOTO,
+    "大分": Prefecture.OITA,
+    "宮崎": Prefecture.MIYAZAKI,
+    "鹿児島": Prefecture.KAGOSHIMA,
+    "沖縄": Prefecture.OKINAWA,
+}
+
+_BRANCH_NAMES: dict[str, Branch] = {
+    name: Branch[prefecture.name]
+    for name, prefecture in _PREFECTURE_NAMES.items()
+    if prefecture.name in Branch.__members__
+}
+
+
+def _find_by_name[T](members_by_name: dict[str, T], name: str) -> T:
+    for member_name, member in members_by_name.items():
+        if member_name in name:
+            return member
+    raise ValueError
+
+
 class PrefectureFactory:
     @staticmethod
     def create(name: str) -> Prefecture:
-        if "北海道" in name:
-            return Prefecture.HOKKAIDO
-        if "青森" in name:
-            return Prefecture.AOMORI
-        if "岩手" in name:
-            return Prefecture.IWATE
-        if "宮城" in name:
-            return Prefecture.MIYAGI
-        if "秋田" in name:
-            return Prefecture.AKITA
-        if "山形" in name:
-            return Prefecture.YAMAGATA
-        if "福島" in name:
-            return Prefecture.FUKUSHIMA
-        if "茨城" in name:
-            return Prefecture.IBARAKI
-        if "栃木" in name:
-            return Prefecture.TOCHIGI
-        if "群馬" in name:
-            return Prefecture.GUNMA
-        if "埼玉" in name:
-            return Prefecture.SAITAMA
-        if "千葉" in name:
-            return Prefecture.CHIBA
-        if "東京" in name:
-            return Prefecture.TOKYO
-        if "神奈川" in name:
-            return Prefecture.KANAGAWA
-        if "新潟" in name:
-            return Prefecture.NIIGATA
-        if "富山" in name:
-            return Prefecture.TOYAMA
-        if "石川" in name:
-            return Prefecture.ISHIKAWA
-        if "福井" in name:
-            return Prefecture.FUKUI
-        if "山梨" in name:
-            return Prefecture.YAMANASHI
-        if "長野" in name:
-            return Prefecture.NAGANO
-        if "岐阜" in name:
-            return Prefecture.GIFU
-        if "静岡" in name:
-            return Prefecture.SHIZUOKA
-        if "愛知" in name:
-            return Prefecture.AICHI
-        if "三重" in name:
-            return Prefecture.MIE
-        if "滋賀" in name:
-            return Prefecture.SHIGA
-        if "京都" in name:
-            return Prefecture.KYOTO
-        if "大阪" in name:
-            return Prefecture.OSAKA
-        if "兵庫" in name:
-            return Prefecture.HYOGO
-        if "奈良" in name:
-            return Prefecture.NARA
-        if "和歌山" in name:
-            return Prefecture.WAKAYAMA
-        if "鳥取" in name:
-            return Prefecture.TOTTORI
-        if "島根" in name:
-            return Prefecture.SHIMANE
-        if "岡山" in name:
-            return Prefecture.OKAYAMA
-        if "広島" in name:
-            return Prefecture.HIROSHIMA
-        if "山口" in name:
-            return Prefecture.YAMAGUCHI
-        if "徳島" in name:
-            return Prefecture.TOKUSHIMA
-        if "香川" in name:
-            return Prefecture.KAGAWA
-        if "愛媛" in name:
-            return Prefecture.EHIME
-        if "高知" in name:
-            return Prefecture.KOCHI
-        if "福岡" in name:
-            return Prefecture.FUKUOKA
-        if "佐賀" in name:
-            return Prefecture.SAGA
-        if "長崎" in name:
-            return Prefecture.NAGASAKI
-        if "熊本" in name:
-            return Prefecture.KUMAMOTO
-        if "大分" in name:
-            return Prefecture.OITA
-        if "宮崎" in name:
-            return Prefecture.MIYAZAKI
-        if "鹿児島" in name:
-            return Prefecture.KAGOSHIMA
-        if "沖縄" in name:
-            return Prefecture.OKINAWA
-        raise ValueError
+        return _find_by_name(_PREFECTURE_NAMES, name)
 
 
 class BranchFactory:
     @staticmethod
     def create(name: str) -> Branch:
-        if "群馬" in name:
-            return Branch.GUNMA
-        if "埼玉" in name:
-            return Branch.SAITAMA
-        if "東京" in name:
-            return Branch.TOKYO
-        if "福井" in name:
-            return Branch.FUKUI
-        if "静岡" in name:
-            return Branch.SHIZUOKA
-        if "愛知" in name:
-            return Branch.AICHI
-        if "三重" in name:
-            return Branch.MIE
-        if "滋賀" in name:
-            return Branch.SHIGA
-        if "大阪" in name:
-            return Branch.OSAKA
-        if "兵庫" in name:
-            return Branch.HYOGO
-        if "岡山" in name:
-            return Branch.OKAYAMA
-        if "広島" in name:
-            return Branch.HIROSHIMA
-        if "山口" in name:
-            return Branch.YAMAGUCHI
-        if "徳島" in name:
-            return Branch.TOKUSHIMA
-        if "香川" in name:
-            return Branch.KAGAWA
-        if "福岡" in name:
-            return Branch.FUKUOKA
-        if "佐賀" in name:
-            return Branch.SAGA
-        if "長崎" in name:
-            return Branch.NAGASAKI
-        raise ValueError
+        return _find_by_name(_BRANCH_NAMES, name)

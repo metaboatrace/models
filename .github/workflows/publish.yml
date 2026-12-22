@@ -7,19 +7,21 @@ on:
 
 permissions:
   contents: write
+  # PyPI の Trusted Publishing（OIDC）でトークンなしに公開するために必要。
+  id-token: write
 
 jobs:
   publish:
     runs-on: ubuntu-22.04
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v8.2.0
+        uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.13"
 
@@ -44,7 +46,7 @@ jobs:
 
       - name: Publish the package
         if: steps.check.outputs.released == 'false'
-        run: uv publish --token ${{ secrets.PYPI_API_TOKEN }}
+        run: uv publish --trusted-publishing always
 
       # publish 成功後にのみタグと GitHub Release を作成し、PyPI と GitHub をズレなく揃える。
       - name: Create tag and GitHub Release

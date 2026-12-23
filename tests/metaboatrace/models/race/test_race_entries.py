@@ -14,7 +14,7 @@ from metaboatrace.models.race import (
 )
 from metaboatrace.models.stadium import StadiumTelCode
 
-base_data = {
+base_data: dict[str, Any] = {
     "race_holding_date": date.today(),
     "stadium_tel_code": StadiumTelCode.HEIWAJIMA,
     "race_number": 1,

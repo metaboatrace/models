@@ -45,7 +45,7 @@ from metaboatrace.models.stadium import (
         ),  # invalid days
     ],
 )
-def test_event(stadium_tel_code, starts_on, days, grade, kind, title, expected):  # type: ignore
+def test_event(stadium_tel_code, starts_on, days, grade, kind, title, expected):
     data = {
         "stadium_tel_code": stadium_tel_code,
         "starts_on": starts_on,
@@ -108,7 +108,7 @@ def test_event(stadium_tel_code, starts_on, days, grade, kind, title, expected):
         ),  # Invalid: progress_day provided for non-OPEN status
     ],
 )
-def test_event_holding(stadium_tel_code, date, status, progress_day, should_raise_error):  # type: ignore
+def test_event_holding(stadium_tel_code, date, status, progress_day, should_raise_error):
     data = {
         "stadium_tel_code": stadium_tel_code,
         "date": date,

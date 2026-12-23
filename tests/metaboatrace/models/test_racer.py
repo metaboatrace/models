@@ -91,7 +91,7 @@ from metaboatrace.models.region import Branch, Prefecture
         ),  # invalid current_rating
     ],
 )
-def test_racer(  # type: ignore
+def test_racer(
     last_name,
     first_name,
     gender,
@@ -132,7 +132,7 @@ def test_racer(  # type: ignore
         (date.today(), 12345, 60, "invalid", False),  # invalid adjust
     ],
 )
-def test_racer_condition(recorded_on, racer_registration_number, weight, adjust, expected):  # type: ignore
+def test_racer_condition(recorded_on, racer_registration_number, weight, adjust, expected):
     data = {
         "recorded_on": recorded_on,
         "racer_registration_number": racer_registration_number,

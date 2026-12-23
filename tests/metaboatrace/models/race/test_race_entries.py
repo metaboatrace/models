@@ -14,15 +14,15 @@ from metaboatrace.models.race import (
 )
 from metaboatrace.models.stadium import StadiumTelCode
 
-base_data = {
+base_data: dict[str, Any] = {
     "race_holding_date": date.today(),
     "stadium_tel_code": StadiumTelCode.HEIWAJIMA,
     "race_number": 1,
 }
 
 
-def test_race_entry_valid():  # type: ignore
-    valid_data = {
+def test_race_entry_valid():
+    valid_data: dict[str, Any] = {
         **base_data,
         "pit_number": 3,
         "racer_registration_number": 1234,
@@ -30,7 +30,7 @@ def test_race_entry_valid():  # type: ignore
         "motor_number": 10,
         "boat_number": 123,
     }
-    entry = RaceEntry(**valid_data)  # type: ignore
+    entry = RaceEntry(**valid_data)
     assert entry.pit_number == valid_data["pit_number"]
     assert entry.is_absent == valid_data["is_absent"]
     assert entry.motor_number == valid_data["motor_number"]
@@ -45,8 +45,8 @@ def test_race_entry_valid():  # type: ignore
         (3, False, 10, 1000, False),  # invalid boat_number
     ],
 )
-def test_race_entry_invalid(pit_number, is_absent, motor_number, boat_number, expected):  # type: ignore
-    data = {
+def test_race_entry_invalid(pit_number, is_absent, motor_number, boat_number, expected):
+    data: dict[str, Any] = {
         **base_data,
         "pit_number": pit_number,
         "racer_registration_number": 1234,
@@ -61,8 +61,8 @@ def test_race_entry_invalid(pit_number, is_absent, motor_number, boat_number, ex
             RaceEntry(**data)
 
 
-def test_boat_setting_valid():  # type: ignore
-    valid_data = {
+def test_boat_setting_valid():
+    valid_data: dict[str, Any] = {
         **base_data,
         "pit_number": 3,
         "boat_number": 123,
@@ -71,7 +71,7 @@ def test_boat_setting_valid():  # type: ignore
         "is_new_propeller": True,
         "motor_parts_exchanges": [],
     }
-    setting = BoatSetting(**valid_data)  # type: ignore
+    setting = BoatSetting(**valid_data)
     assert setting.pit_number == valid_data["pit_number"]
     assert setting.boat_number == valid_data["boat_number"]
     assert setting.motor_number == valid_data["motor_number"]
@@ -88,8 +88,8 @@ def test_boat_setting_valid():  # type: ignore
         (3, 3.1, True, [], False),  # invalid tilt (above upper limit)
     ],
 )
-def test_boat_setting_invalid(pit_number, tilt, is_new_propeller, motor_parts_exchanges, expected):  # type: ignore
-    data = {
+def test_boat_setting_invalid(pit_number, tilt, is_new_propeller, motor_parts_exchanges, expected):
+    data: dict[str, Any] = {
         **base_data,
         "pit_number": pit_number,
         "tilt": tilt,
@@ -104,7 +104,7 @@ def test_boat_setting_invalid(pit_number, tilt, is_new_propeller, motor_parts_ex
 
 
 def test_boat_setting_numbers_are_optional() -> None:
-    setting = BoatSetting(**base_data, pit_number=3, motor_parts_exchanges=[])  # type: ignore
+    setting = BoatSetting(**base_data, pit_number=3, motor_parts_exchanges=[])
     assert setting.boat_number is None
     assert setting.motor_number is None
 
@@ -143,8 +143,8 @@ def test_boat_setting_invalid_numbers(field: str, value: object) -> None:
         (1, 1, None, False),  # missing start_time
     ],
 )
-def test_start_exhibition_record(pit_number, start_course, start_time, expected):  # type: ignore
-    data = {
+def test_start_exhibition_record(pit_number, start_course, start_time, expected):
+    data: dict[str, Any] = {
         **base_data,
         "pit_number": pit_number,
         "start_course": start_course,
@@ -169,8 +169,8 @@ def test_start_exhibition_record(pit_number, start_course, start_time, expected)
         (1, None, False),  # missing exhibition_time
     ],
 )
-def test_circumference_exhibition_record(pit_number, exhibition_time, expected):  # type: ignore
-    data = {
+def test_circumference_exhibition_record(pit_number, exhibition_time, expected):
+    data: dict[str, Any] = {
         **base_data,
         "pit_number": pit_number,
         "exhibition_time": exhibition_time,
@@ -197,7 +197,7 @@ def test_circumference_exhibition_record(pit_number, exhibition_time, expected):
         (1, 1, 7, 1.23, 1.23, WinningTrick.NIGE, None, False),  # invalid arrival
     ],
 )
-def test_race_record(  # type: ignore
+def test_race_record(
     pit_number,
     start_course,
     arrival,
@@ -207,7 +207,7 @@ def test_race_record(  # type: ignore
     disqualification,
     expected,
 ):
-    data = {
+    data: dict[str, Any] = {
         **base_data,
         "pit_number": pit_number,
         "start_course": start_course,

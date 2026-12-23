@@ -13,7 +13,7 @@ from metaboatrace.models.region import Branch, BranchFactory, Prefecture, Prefec
         ("宮崎", Prefecture.MIYAZAKI),
     ],
 )
-def test_prefecture_factory(name, expected):  # type: ignore
+def test_prefecture_factory(name, expected):
     assert PrefectureFactory.create(name) == expected
 
 
@@ -24,15 +24,15 @@ def test_prefecture_factory(name, expected):  # type: ignore
         ("福井", Branch.FUKUI),
     ],
 )
-def test_branch_factory(name, expected):  # type: ignore
+def test_branch_factory(name, expected):
     assert BranchFactory.create(name) == expected
 
 
-def test_prefecture_factory_invalid():  # type: ignore
+def test_prefecture_factory_invalid():
     with pytest.raises(ValueError):
         PrefectureFactory.create("InvalidPrefecture")
 
 
-def test_branch_factory_invalid():  # type: ignore
+def test_branch_factory_invalid():
     with pytest.raises(ValueError):
         BranchFactory.create("InvalidBranch")

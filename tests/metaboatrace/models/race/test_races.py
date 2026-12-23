@@ -26,7 +26,7 @@ from metaboatrace.models.stadium import StadiumTelCode
         ),  # invalid number_of_laps
     ],
 )
-def test_race_information(  # type: ignore
+def test_race_information(
     race_holding_date,
     stadium_tel_code,
     race_number,
@@ -95,7 +95,7 @@ def test_race_information(  # type: ignore
         ),
     ],
 )
-def test_weather_condition(  # type: ignore
+def test_weather_condition(
     race_holding_date,
     stadium_tel_code,
     race_number,
@@ -138,5 +138,5 @@ def test_weather_condition(  # type: ignore
         (WinningTrick.MEGUMARE, {1, 2, 3, 4, 5, 6}),
     ],
 )
-def test_winning_trick_valid_courses(winning_trick, expected_courses):  # type: ignore
+def test_winning_trick_valid_courses(winning_trick, expected_courses):
     assert winning_trick.valid_courses() == expected_courses

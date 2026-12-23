@@ -1,4 +1,5 @@
 from datetime import date
+from typing import Any
 
 import pytest
 from pydantic import ValidationError
@@ -14,8 +15,8 @@ from metaboatrace.models.race import BettingMethod, Odds, Payoff, StadiumTelCode
         ([1, 2, 3], 10000.0, False),  # invalid ratio
     ],
 )
-def test_odds(betting_numbers: list[int], ratio: float, expected: bool):  # type: ignore
-    odds_data = {
+def test_odds(betting_numbers: list[int], ratio: float, expected: bool):
+    odds_data: dict[str, Any] = {
         "race_holding_date": date.today(),
         "stadium_tel_code": StadiumTelCode.HEIWAJIMA,
         "race_number": 1,
@@ -25,7 +26,7 @@ def test_odds(betting_numbers: list[int], ratio: float, expected: bool):  # type
     }
 
     if expected:
-        odds = Odds(**odds_data)  # type: ignore
+        odds = Odds(**odds_data)
         assert odds.race_holding_date == odds_data["race_holding_date"]
         assert odds.stadium_tel_code == odds_data["stadium_tel_code"]
         assert odds.race_number == odds_data["race_number"]
@@ -34,7 +35,7 @@ def test_odds(betting_numbers: list[int], ratio: float, expected: bool):  # type
         assert odds.ratio == odds_data["ratio"]
     else:
         with pytest.raises(ValidationError):
-            odds = Odds(**odds_data)  # type: ignore
+            odds = Odds(**odds_data)
 
 
 @pytest.mark.parametrize(
@@ -72,7 +73,7 @@ def test_odds(betting_numbers: list[int], ratio: float, expected: bool):  # type
         ),  # invalid number in betting_numbers
     ],
 )
-def test_payoff(  # type: ignore
+def test_payoff(
     race_holding_date,
     stadium_tel_code,
     race_number,
@@ -81,7 +82,7 @@ def test_payoff(  # type: ignore
     amount,
     expected,
 ):
-    data = {
+    data: dict[str, Any] = {
         "race_holding_date": race_holding_date,
         "stadium_tel_code": stadium_tel_code,
         "race_number": race_number,

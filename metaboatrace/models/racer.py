@@ -58,7 +58,7 @@ class RacerRatingEvaluationTerm:
     FIRST_HALF_START_MONTH = 5
     SECOND_HALF_START_MONTH = 11
 
-    def __init__(self, year: int, period_type: EvaluationPeriodType):
+    def __init__(self, year: int, period_type: EvaluationPeriodType) -> None:
         self.year = year
         self.period_type = period_type
         self.starts_on, self.ends_on = self._calculate_term_dates()

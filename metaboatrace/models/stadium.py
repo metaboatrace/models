@@ -83,6 +83,9 @@ class EventHolding(BaseModel):
     date: date | None
     status: EventHoldingStatus
     progress_day: int | None = None  # HACK: 最終日は-1で表現
+    # 途中のレースから打ち切られた場合 (公式表記「NR以降中止」) の N。N より前のレースは
+    # 行われているので status は OPEN のまま。打ち切りが無い / 場ごと中止なら None。
+    canceled_from_race_number: int | None = Field(default=None, ge=1, le=12)
 
     @model_validator(mode="after")
     def validate_status_and_progress_day(self) -> Self:
@@ -94,4 +97,6 @@ class EventHolding(BaseModel):
         else:
             if self.progress_day is not None:
                 raise ValueError("progress_day must be None when status is not OPEN")
+            if self.canceled_from_race_number is not None:
+                raise ValueError("canceled_from_race_number must be None when status is not OPEN")
         return self

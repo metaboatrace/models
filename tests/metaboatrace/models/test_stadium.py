@@ -124,3 +124,47 @@ def test_event_holding(stadium_tel_code, date, status, progress_day, should_rais
         assert event_holding.date == date
         assert event_holding.status == status
         assert event_holding.progress_day == progress_day
+
+
+def test_event_holding_defaults_to_no_partial_cancellation() -> None:
+    holding = EventHolding(
+        stadium_tel_code=StadiumTelCode.MIKUNI,
+        date=None,
+        status=EventHoldingStatus.OPEN,
+        progress_day=1,
+    )
+    assert holding.canceled_from_race_number is None
+
+
+@pytest.mark.parametrize("race_number", [1, 12])
+def test_event_holding_accepts_partial_cancellation_when_open(race_number: int) -> None:
+    holding = EventHolding(
+        stadium_tel_code=StadiumTelCode.MIKUNI,
+        date=None,
+        status=EventHoldingStatus.OPEN,
+        progress_day=1,
+        canceled_from_race_number=race_number,
+    )
+    assert holding.canceled_from_race_number == race_number
+
+
+@pytest.mark.parametrize(
+    ("status", "progress_day", "race_number"),
+    [
+        (EventHoldingStatus.OPEN, 1, 0),
+        (EventHoldingStatus.OPEN, 1, 13),
+        (EventHoldingStatus.CANCELED, None, 4),
+        (EventHoldingStatus.POSTPONED, None, 4),
+    ],
+)
+def test_event_holding_rejects_invalid_partial_cancellation(
+    status: EventHoldingStatus, progress_day: int | None, race_number: int
+) -> None:
+    with pytest.raises(ValidationError):
+        EventHolding(
+            stadium_tel_code=StadiumTelCode.MIKUNI,
+            date=None,
+            status=status,
+            progress_day=progress_day,
+            canceled_from_race_number=race_number,
+        )
